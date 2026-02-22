@@ -19,9 +19,9 @@ export class FileSystemDataSource  implements LogDataSource {
             fs.mkdirSync(this.logPath);
         } 
         [this.allLogsPath, this.mediumLogsPath, this.highLogsPath].forEach(path => {
-            if (!fs.existsSync(path)) return
-                
-            fs.writeFileSync(path, '');
+            if (!fs.existsSync(path)) {
+                fs.writeFileSync(path, '');
+            }
         });
     }
   
