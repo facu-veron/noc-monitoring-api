@@ -1,7 +1,7 @@
 export enum LogSeverityLevel {
-    LOW    = 'low',
-    MEDIUM = 'medium',
-    HIGH   = 'high'
+    LOW    = 'LOW',
+    MEDIUM = 'MEDIUM',
+    HIGH   = 'HIGH'
 }
 
 export interface LogEntityOptions {
@@ -38,5 +38,20 @@ static fromJson = (json: string): LogEntity => {
     });
     return log;
 }
-    
+
+static fromObject = (object: {[key: string]: any}): LogEntity => {
+    const {message, level, createdAt, origin} = object;
+    if (!message || !level || !createdAt || !origin) {
+        throw new Error('Invalid log data');
+    }
+    const log = new LogEntity({
+        message,
+        level,
+        createdAt: new Date(createdAt),
+        origin: origin
+    });
+    return log; 
+}
+
+
 }

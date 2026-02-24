@@ -19,25 +19,40 @@ export class CheckService implements CheckServiceUseCase {
     
     
     async execute(url:string): Promise<boolean> {
-        const options = {
-            message: `Service ${url} is working`,
-            level: LogSeverityLevel.LOW,
-            origin: 'CheckService'
-        };
         try {
             const request = await fetch(url);
             if (!request.ok) {
-                console.error(`Error fetching ${url}:`, request.statusText);
+                // Error HTTP (4xx, 5xx)
+                const errorLogOptions = {
+                    message: `Service ${url} returned ${request.status}: ${request.statusText}`,
+                    level: LogSeverityLevel.MEDIUM,
+                    origin: 'CheckService'
+                };
+                const log = new LogEntity(errorLogOptions);
+                this.logRepository.savelog(log);
+                this.errorCallback(`HTTP ${request.status}: ${request.statusText}`);
+                return false;
             } 
            
-            const log = new LogEntity(options);
+            // Éxito - solo se crea el log si la petición es exitosa
+            const successLogOptions = {
+                message: `Service ${url} is working`,
+                level: LogSeverityLevel.LOW,
+                origin: 'CheckService'
+            };
+            const log = new LogEntity(successLogOptions);
             this.logRepository.savelog(log);
             this.successCallback(true); 
             return true;
-  
 
         } catch (error) {
-            const log = new LogEntity(options);
+            // Error de red, DNS, etc.
+            const errorLogOptions = {
+                message: `Service ${url} failed: ${error}`,
+                level: LogSeverityLevel.HIGH,
+                origin: 'CheckService'
+            };
+            const log = new LogEntity(errorLogOptions);
             this.logRepository.savelog(log);
             this.errorCallback(error);
             return false;
