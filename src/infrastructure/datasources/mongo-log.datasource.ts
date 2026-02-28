@@ -4,8 +4,7 @@ import { LogEntity, LogSeverityLevel } from '../../domain/entities/log.entity';
 
 export  class MongoLogDataSource extends LogDataSource {
      async savelog(log: LogEntity): Promise<void> {
-        const newLog = await LogModel.create(log);
-        console.log('Log saved to MongoDB:', newLog);
+   await LogModel.create(log);
     };
       async getLogs(severityLevel: LogSeverityLevel): Promise<LogEntity[]>{
              const logs = await LogModel.find({

@@ -5,7 +5,7 @@ interface ConnectionOptions {
     dbName: string;
 }
 
-export class MongoDataBase {
+export class MongoDatabase {
     static async connect(options: ConnectionOptions) {
      const {mongoUrl, dbName} = options;
 
@@ -13,10 +13,13 @@ export class MongoDataBase {
         await mongoose.connect(mongoUrl, {
             dbName,
         });
-        console.log('Connected to MongoDB');
+        return true;
      }catch(error){
-        console.log('Error connecting to MongoDB:', error);
         throw error;
      }
+    }
+
+    static async disconnect() {
+        await mongoose.disconnect();
     }
 }

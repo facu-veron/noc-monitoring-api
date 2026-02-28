@@ -1,15 +1,15 @@
 import { log } from "node:console";
 import { LogModel } from "../data/mongo/models/log.model";
 import { CheckService } from "../domain/use-cases/checks/check-service";
-import { sendEmailLogs } from "../domain/use-cases/email/send-logs";
+import { SendEmailLogs } from "../domain/use-cases/email/send-logs";
 import { FileSystemDataSource } from "../infrastructure/datasources/file-system.datasource";
 import { MongoLogDataSource } from "../infrastructure/datasources/mongo-log.datasource";
 import { LogRepositoryImpl } from "../infrastructure/repositories/log.repository.imp";
 import { CronService } from "./cron/cron-service";
 import { EmailService } from './email/email.services';
 import { LogSeverityLevel } from "../domain/entities/log.entity";
-import { PostgresLogDataSource } from "../infrastructure/datasources/postgres-log.tatasource";
-import { CheckServiceMultiple } from "../domain/use-cases/checks/check-service-multiple";
+import { PostgresLogDataSource } from "../infrastructure/datasources/postgres-log.datasource";
+import { CheckServices} from "../domain/use-cases/checks/check-services";
 
 
 /* const logRepository = new LogRepositoryImpl(
@@ -58,11 +58,11 @@ export class Server {
     // });
 
     CronService.createJob("*/5 * * * * *", () => {
-        new CheckServiceMultiple(
+        /* new CheckServices(
             [fsLogRepository, mongoLogRepository, postgresLogRepository],
             (result) => console.log('Success:', result),
             (error) => console.error('Error:', error)
-         ).execute('https://www.google.com');
+         ).execute('https://www.google.com'); */
     });
    
 }

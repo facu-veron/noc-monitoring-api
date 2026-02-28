@@ -1,0 +1,27 @@
+services:
+  mongo-db:
+    image: mongo:latest
+    restart: always
+    container_name: mongo-test
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./mongo-test:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+  postgres-db:
+    image: postgres:latest
+    restart: always
+    container_name: postgres-test
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres-test:/var/lib/postgresql/18/docker
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    
+    
+    

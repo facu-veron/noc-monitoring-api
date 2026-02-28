@@ -1,5 +1,5 @@
 import { envs } from './config/plugins/envs.plugin';
-import { MongoDataBase } from './data/mongo';
+import { MongoDatabase } from './data/mongo';
 
 
 import { Server } from './presentation/server';
@@ -10,7 +10,7 @@ import { Server } from './presentation/server';
 
 
 async function main() {
-    await MongoDataBase.connect({
+    await MongoDatabase.connect({
         mongoUrl: envs.MONGO_URL,
         dbName: envs.MONGO_DB_NAME
     });

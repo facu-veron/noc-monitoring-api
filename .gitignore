@@ -3,5 +3,8 @@ dist/
 logs/
 .env
 /mongo-data/
+/mongo-test/
 /postgres/
+/postgres-test/
+/coverage/
 /src/generated/prisma

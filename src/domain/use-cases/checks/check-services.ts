@@ -1,7 +1,7 @@
 import { LogEntity, LogSeverityLevel } from "../../entities/log.entity";
 import { LogRepository } from "../../repository/log.repository";
 
-interface CheckServiceMultipleUseCase {
+interface CheckServicesUseCase {
     execute(url:string): Promise<boolean>;
 }
 
@@ -9,7 +9,7 @@ type SuccessCallback = (result: boolean) => void;
 type ErrorCallback = (error: any) => void;
 
 
-export class CheckServiceMultiple implements CheckServiceMultipleUseCase {
+export class CheckServices implements CheckServicesUseCase {
     
     constructor(
         private readonly logRepository: LogRepository[],
@@ -28,7 +28,7 @@ export class CheckServiceMultiple implements CheckServiceMultipleUseCase {
                 const errorLogOptions = {
                     message: `Service ${url} returned ${request.status}: ${request.statusText}`,
                     level: LogSeverityLevel.MEDIUM,
-                    origin: 'CheckService'
+                    origin: 'CheckServices'
                 };
                 const log = new LogEntity(errorLogOptions);
                 this.callLogRepositories(log);
@@ -40,7 +40,7 @@ export class CheckServiceMultiple implements CheckServiceMultipleUseCase {
             const successLogOptions = {
                 message: `Service ${url} is working`,
                 level: LogSeverityLevel.LOW,
-                origin: 'CheckService'
+                origin: 'CheckServices'
             };
             const log = new LogEntity(successLogOptions);
             this.callLogRepositories(log);
@@ -52,7 +52,7 @@ export class CheckServiceMultiple implements CheckServiceMultipleUseCase {
             const errorLogOptions = {
                 message: `Service ${url} failed: ${error}`,
                 level: LogSeverityLevel.HIGH,
-                origin: 'CheckService'
+                origin: 'CheckServices'
             };
             const log = new LogEntity(errorLogOptions);
             this.callLogRepositories(log);

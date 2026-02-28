@@ -1,17 +1,19 @@
-import { EmailService } from "../../../presentation/email/email.services";
 import { LogEntity, LogSeverityLevel } from "../../entities/log.entity";
 import { LogRepository } from "../../repository/log.repository";
-import { log } from 'node:console';
 
-    interface SendLogEmailUseCase {
-        execute : (to:string | string[])  => Promise<boolean>
-    }
+export interface EmailServiceContract {
+    sendEmailWithFileSystemAttachment: (to: string | string[]) => Promise<boolean>;
+}
+
+interface SendLogEmailUseCase {
+    execute : (to:string | string[])  => Promise<boolean>
+}
 
 
 
-export class sendEmailLogs implements SendLogEmailUseCase {
+export class SendEmailLogs implements SendLogEmailUseCase {
 constructor(
-    private readonly emailService: EmailService,
+    private readonly emailService: EmailServiceContract,
     private readonly logRepository: LogRepository,
 ){}
     async execute(to: string | string[]){
