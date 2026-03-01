@@ -12,7 +12,7 @@ describe('EnvsPlugin',  () => {
         expect(envs.MONGO_DB_NAME).toBe('NOC-TEST');
         expect(envs.MONGO_USER).toBe('facundo');
         expect(envs.MONGO_PASSWORD).toBe('123456');
-        expect(envs.POSTGRES_URL).toBe('postgresql://postgres:123456@localhost:5432/NOC');
+        expect(envs.POSTGRES_URL).toBe('postgresql://postgres:123456@localhost:5432/NOC-TEST');
         expect(envs.POSTGRES_USER).toBe('postgres');
         expect(envs.POSTGRES_PASSWORD).toBe('123456');
         expect(envs.POSTGRES_DB).toBe('NOC-TEST');

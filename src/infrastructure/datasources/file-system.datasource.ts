@@ -18,7 +18,7 @@ export class FileSystemDataSource  implements LogDataSource {
         if (!fs.existsSync(this.logPath)) {
             fs.mkdirSync(this.logPath);
         } 
-        [this.allLogsPath, this.mediumLogsPath, this.highLogsPath].forEach(path => {
+        [this.allLogsPath, this.lowLogsPath, this.mediumLogsPath, this.highLogsPath].forEach(path => {
             if (!fs.existsSync(path)) {
                 fs.writeFileSync(path, '');
             }
@@ -30,7 +30,10 @@ export class FileSystemDataSource  implements LogDataSource {
 
         fs.appendFileSync(this.allLogsPath, logAsJson);
 
-        if(newLog.level === LogSeverityLevel.LOW) return;
+        if(newLog.level === LogSeverityLevel.LOW) {
+            fs.appendFileSync(this.lowLogsPath, logAsJson);
+            return;
+        }
 
         if (newLog.level === LogSeverityLevel.MEDIUM) {
             fs.appendFileSync(this.mediumLogsPath, logAsJson);

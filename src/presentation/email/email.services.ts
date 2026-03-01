@@ -5,14 +5,14 @@ import { LogEntity, LogSeverityLevel } from '../../domain/entities/log.entity';
 import { log } from 'node:console';
 
 
-interface SendEmailOptions {
+export interface SendEmailOptions {
     to: string | string[];
     subject: string;
     HTMLBodyElement: string;
     attachments: Attachments[];
 }
 
-interface Attachments {
+export interface Attachments {
     filename: string;
     path:string;
 }

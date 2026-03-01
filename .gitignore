@@ -2,9 +2,9 @@ node_modules/
 dist/
 logs/
 .env
+.env.test
 /mongo-data/
 /mongo-test/
 /postgres/
 /postgres-test/
-/coverage/
 /src/generated/prisma
